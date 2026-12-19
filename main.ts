@@ -9,7 +9,7 @@ const CARD = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 function scrub(text: string): string {
   if (text.includes("_")) text = text.replace(KEY, "[KEY]");
   if (text.includes("@")) text = text.replace(EMAIL, "[EMAIL]");
-  text = text.replace(CARD, "[CARD]");
+  if (/\d/.test(text)) text = text.replace(CARD, "[CARD]");
   return text;
 }
 
